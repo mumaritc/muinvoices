@@ -122,6 +122,15 @@ export function DesignForm({
                 values={['none', 'rules', 'grid']}
                 lang={lang}
               />
+              <Field
+                name="design.logoPlacement"
+                label={t('logoPlacement', lang)}
+                options={[
+                  { value: 'seller', label: t('logoBeforeSeller', lang) },
+                  { value: 'header', label: t('logoBesideTitle', lang) },
+                ]}
+                lang={lang}
+              />
               <SelectField
                 name="design.logoPosition"
                 label="logoPosition"

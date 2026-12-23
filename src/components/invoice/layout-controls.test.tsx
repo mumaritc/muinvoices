@@ -45,7 +45,14 @@ it('accepts old v1 backups and round-trips new layout/content settings', () => {
   workspace.invoices = [invoice]
   const backup = makeBackup(workspace, [])
   const oldJson = JSON.stringify(backup, (key, value: unknown) =>
-    ['showSellerLabel', 'qrPosition', 'qrAlign', 'headerText', 'footerText'].includes(key)
+    [
+      'showSellerLabel',
+      'qrPosition',
+      'qrAlign',
+      'headerText',
+      'footerText',
+      'logoPlacement',
+    ].includes(key)
       ? undefined
       : value,
   )
@@ -54,10 +61,12 @@ it('accepts old v1 backups and round-trips new layout/content settings', () => {
     showSellerLabel: true,
     qrPosition: 'bottom',
     qrAlign: 'right',
+    logoPlacement: 'seller',
   })
   expect(restored.headerText).toEqual({})
   expect(restored.footerText).toEqual({})
   invoice.design.showSellerLabel = false
+  invoice.design.logoPlacement = 'header'
   invoice.design.qrPosition = 'top'
   invoice.design.qrAlign = 'left'
   invoice.headerText.en = 'Saved header'

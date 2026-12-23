@@ -21,6 +21,7 @@ export const defaultDesign = (): Design => ({
   spacing: 'normal',
   border: 'none',
   logoPosition: 'start',
+  logoPlacement: 'seller',
   logoSize: 64,
   showSellerLabel: true,
   qrPosition: 'bottom',

@@ -35,6 +35,24 @@ export function Money({ value, invoice }: { value: string; invoice: Invoice }) {
       : value
   return <bdi dir="ltr">{display}</bdi>
 }
+function PartyLogo({
+  party,
+  invoice,
+  assetUrls,
+}: {
+  party: Party
+  invoice: Invoice
+  assetUrls: Record<string, string>
+}) {
+  return party.logoAssetId && assetUrls[party.logoAssetId] ? (
+    <img
+      className={`invoice-logo logo-${invoice.design.logoPosition}`}
+      style={{ width: invoice.design.logoSize }}
+      src={assetUrls[party.logoAssetId]}
+      alt=""
+    />
+  ) : null
+}
 export function PartyDetails({
   party,
   invoice,
@@ -53,13 +71,8 @@ export function PartyDetails({
           <Label name={title} invoice={invoice} />
         </p>
       ) : null}
-      {party.logoAssetId && assetUrls[party.logoAssetId] ? (
-        <img
-          className={`invoice-logo logo-${invoice.design.logoPosition}`}
-          style={{ width: invoice.design.logoSize }}
-          src={assetUrls[party.logoAssetId]}
-          alt=""
-        />
+      {title !== 'seller' || invoice.design.logoPlacement === 'seller' ? (
+        <PartyLogo party={party} invoice={invoice} assetUrls={assetUrls} />
       ) : null}
       <h2>
         <LocalText value={party.name} invoice={invoice} />
@@ -70,16 +83,21 @@ export function PartyDetails({
       {(['vat', 'registration', 'phone', 'email', 'website'] as const).map((key) =>
         party[key] ? (
           <div key={key} className="party-detail">
-            <Label name={key} invoice={invoice} /> <bdi dir="auto">{party[key]}</bdi>
+            <Label name={key} invoice={invoice} />{' '}
+            <bdi className="party-detail-value" dir="auto">
+              {party[key]}
+            </bdi>
           </div>
         ) : null,
       )}
       {party.fields
         .filter((f) => f.visible)
         .map((f) => (
-          <div key={f.id}>
-            <LocalText value={f.label} invoice={invoice} />:{' '}
-            <LocalText value={f.value} invoice={invoice} />
+          <div key={f.id} className="party-detail">
+            <LocalText value={f.label} invoice={invoice} />{' '}
+            <span className="party-detail-value">
+              <LocalText value={f.value} invoice={invoice} />
+            </span>
           </div>
         ))}
     </section>
@@ -236,24 +254,27 @@ export function Totals({ invoice, totals }: PrintProps) {
           .filter((b) => b.treatment !== 'none')
           .map((b) => (
             <div key={b.id + b.treatment}>
-              <dt>
+              <dt className="tax-summary-label">
                 {b.id ? (
                   <LocalText
                     invoice={invoice}
                     value={invoice.taxes.find((t) => t.id === b.id)!.name}
                   />
                 ) : (
-                  <Label name="tax" invoice={invoice} />
-                )}{' '}
-                <bdi>{b.rate}%</bdi> ·{' '}
-                <Label name={b.treatment as 'taxed' | 'exempt' | 'zeroRated'} invoice={invoice} />
+                  <Label name={b.treatment as 'exempt' | 'zeroRated'} invoice={invoice} />
+                )}
+                {b.id ? (
+                  <>
+                    {' '}
+                    <bdi dir="ltr">{b.rate}%</bdi>
+                  </>
+                ) : null}
               </dt>
               <dd>
                 <Money invoice={invoice} value={b.amount} />
               </dd>
             </div>
           ))}
-        {row('tax', totals.taxTotal)}
         {row('total', totals.grandTotal, 'grand-total')}
       </dl>
       <p className="currency-code">
@@ -303,15 +324,33 @@ export function Sections({
     </div>
   )
 }
-export function InvoiceTitle({ invoice }: PrintProps) {
-  return (
-    <div className="invoice-title">
+export function InvoiceTitle({ invoice, assetUrls }: PrintProps) {
+  const headerLogo =
+    invoice.design.logoPlacement === 'header' &&
+    invoice.seller.logoAssetId &&
+    assetUrls[invoice.seller.logoAssetId]
+  const text = (
+    <>
       <h1>
         <Label name={invoice.type} invoice={invoice} />
       </h1>
       <p>
         <bdi>{invoice.number}</bdi>
       </p>
+    </>
+  )
+  return (
+    <div
+      className={`invoice-title${headerLogo ? ` title-with-logo title-logo-${invoice.design.logoPosition}` : ''}`}
+    >
+      {headerLogo ? (
+        <>
+          <div className="invoice-title-text">{text}</div>
+          <PartyLogo party={invoice.seller} invoice={invoice} assetUrls={assetUrls} />
+        </>
+      ) : (
+        text
+      )}
     </div>
   )
 }

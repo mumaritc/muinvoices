@@ -82,7 +82,8 @@
 .localized > span + span {
   font-size: 0.92em;
 }
-.invoice-title > p {
+.invoice-title > p,
+.invoice-title-text > p {
   font-size: 1.1em;
 }
 .pure-header {
@@ -117,7 +118,7 @@
 .party-detail {
   font-size: 0.9em;
 }
-.party-detail > .localized {
+.party-detail > .localized:first-child {
   color: #697672;
   margin-inline-end: 8px;
 }
@@ -1103,6 +1104,96 @@
 }
 .qr-summary-region .signature-qr img {
   margin-block: 10px;
+}
+.invoice.mode-bilingual .party-detail {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  margin-block: 6px;
+}
+.invoice.mode-bilingual .party-detail > .localized:first-child {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  inline-size: auto;
+  margin-inline-end: 0;
+}
+.invoice.mode-bilingual .party-detail > .localized:first-child > span {
+  min-inline-size: 0;
+  font-size: 1em;
+}
+.invoice.mode-bilingual .party-detail > .party-detail-value {
+  align-self: flex-start;
+  max-inline-size: 100%;
+}
+.invoice .totals .tax-summary-label {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.invoice .totals .tax-summary-label > .localized {
+  inline-size: auto;
+  min-inline-size: 0;
+}
+.tax-summary-label > bdi {
+  flex: none;
+}
+.invoice .title-with-logo {
+  container: invoice-title / inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-inline-size: 0;
+  flex: 1;
+}
+.invoice .party .logo-start {
+  margin-inline: 0 auto;
+}
+.invoice .party .logo-center {
+  margin-inline: auto;
+}
+.invoice .party .logo-end {
+  margin-inline: auto 0;
+}
+.title-with-logo > .invoice-title-text {
+  grid-row: 1;
+  grid-column: 1;
+  min-inline-size: 0;
+}
+.invoice .title-with-logo > .invoice-logo {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
+  margin: 0;
+  max-inline-size: 100%;
+}
+.title-logo-start > .invoice-title-text {
+  grid-column: 2;
+}
+.invoice .title-logo-start > .invoice-logo {
+  grid-column: 1;
+  justify-self: start;
+}
+.invoice .title-logo-center {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.invoice .title-logo-center > .invoice-logo {
+  justify-self: center;
+}
+@container invoice-title (inline-size < 420px) {
+  .invoice .title-with-logo > .invoice-title-text {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .invoice .title-with-logo > .invoice-logo {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
 }
 @media print {
   .invoice .title-band {

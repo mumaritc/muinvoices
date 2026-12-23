@@ -135,6 +135,7 @@ export const designSchema = z
     spacing: z.enum(['compact', 'normal', 'airy']),
     border: z.enum(['none', 'rules', 'grid']),
     logoPosition: z.enum(['start', 'center', 'end']),
+    logoPlacement: z.enum(['seller', 'header']).default('seller'),
     logoSize: z.number().int().min(24).max(160),
     showSellerLabel: z.boolean().default(true),
     qrPosition: z.enum(['top', 'bottom']).default('bottom'),

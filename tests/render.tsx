@@ -12,10 +12,10 @@ import '../src/styles/print.css'
 const root = createRoot(document.getElementById('fixture')!)
 declare global {
   interface Window {
-    renderFixture: (invoice: Invoice) => Promise<void>
+    renderFixture: (invoice: Invoice, assetUrls?: Record<string, string>) => Promise<void>
   }
 }
-window.renderFixture = async (invoice) => {
-  flushSync(() => root.render(<InvoiceRenderer invoice={invoice} />))
+window.renderFixture = async (invoice, assetUrls) => {
+  flushSync(() => root.render(<InvoiceRenderer invoice={invoice} assetUrls={assetUrls} />))
   await document.fonts.ready
 }
